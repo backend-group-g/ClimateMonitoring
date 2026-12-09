@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -11,14 +11,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Modules\InsideHumidity\Endpoints\" />
-    <Folder Include="Modules\InsideHumidity\Models\" />
-    <Folder Include="Modules\InsideHumidity\Repositories\" />
-    <Folder Include="Modules\InsideHumidity\Services\" />
-    <Folder Include="Modules\InsideTemperature\Models\" />
-    <Folder Include="Modules\InsideTemperature\Endpoints\" />
-    <Folder Include="Modules\InsideTemperature\Repositories\" />
-    <Folder Include="Modules\InsideTemperature\Services\" />
     <Folder Include="Modules\OutsideTemperature\Endpoints\" />
     <Folder Include="Modules\OutsideTemperature\Models\" />
     <Folder Include="Modules\OutsideTemperature\Repositories\" />
