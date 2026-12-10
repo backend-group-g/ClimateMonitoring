@@ -1,7 +1,13 @@
+using ClimateMonitoring.Api.Modules.OutsideTemperature.Endpoints;
+using ClimateMonitoring.Api.Modules.OutsideTemperature.Repositories;
+using ClimateMonitoring.Api.Modules.OutsideTemperature.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
 builder.Services.AddValidation();
+builder.Services.AddSingleton<IOutsideTemperatureRepository, OutsideTemperatureRepository>();
+builder.Services.AddSingleton<IOutsideTemperatureService, OutsideTemperatureService>();
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
@@ -16,6 +22,6 @@ app.UseHttpsRedirection();
 app.UseCors();
 //app.UseAuthorization();
 app.MapOpenApi();
-
+app.MapOutsideTemperature();
 app.Run();
 

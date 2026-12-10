@@ -7,6 +7,17 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Modules\InsideHumidity\**" />
+    <Compile Remove="Modules\InsideTemperature\**" />
+    <Content Remove="Modules\InsideHumidity\**" />
+    <Content Remove="Modules\InsideTemperature\**" />
+    <EmbeddedResource Remove="Modules\InsideHumidity\**" />
+    <EmbeddedResource Remove="Modules\InsideTemperature\**" />
+    <None Remove="Modules\InsideHumidity\**" />
+    <None Remove="Modules\InsideTemperature\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
   </ItemGroup>
 
