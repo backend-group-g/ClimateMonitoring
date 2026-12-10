@@ -22,9 +22,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Modules\OutsideTemperature\Endpoints\" />
-    <Folder Include="Modules\OutsideTemperature\Repositories\" />
-    <Folder Include="Modules\OutsideTemperature\Services\" />
     <Folder Include="wwwroot\" />
   </ItemGroup>
 

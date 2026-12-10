@@ -5,6 +5,6 @@ namespace ClimateMonitoring.Api.Modules.OutsideTemperature.Repositories;
 
 public interface IOutsideTemperatureRepository
 {
-    void AddOutsideTemperature(OutsideTemperatureResponse outsideTemperature);
+    void AddOutsideTemperature(OutsideTemperatureResponseDto outsideTemperature);
     OutsideTemperatureResponseDto? GetLatestOutsideTemperature();
 }

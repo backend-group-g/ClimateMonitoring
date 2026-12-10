@@ -24,5 +24,5 @@ public class OutsideTemperatureRequest
     public string? Unit { get; set; }
 
     [Required(ErrorMessage = "Timestamp is required.")]
-    public DateTimeOffset? Timestamp { get; set; }
+    public string? Timestamp { get; set; }
 }

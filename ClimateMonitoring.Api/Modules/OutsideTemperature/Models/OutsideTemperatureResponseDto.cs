@@ -4,7 +4,7 @@ public record OutsideTemperatureResponseDto(
     string DeviceId,
     string Type,
     string Location,
-    double Value,
+    decimal Value,
     string Unit,
     string Timestamp
 );
