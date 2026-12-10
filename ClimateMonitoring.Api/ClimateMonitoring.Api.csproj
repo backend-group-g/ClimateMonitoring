@@ -30,7 +30,6 @@
     <Folder Include="Modules\OutsideTemperature\Models\" />
     <Folder Include="Modules\OutsideTemperature\Repositories\" />
     <Folder Include="Modules\OutsideTemperature\Services\" />
-    <Folder Include="wwwroot\" />
   </ItemGroup>
 
 </Project>
