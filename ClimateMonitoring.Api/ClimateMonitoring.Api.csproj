@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -7,20 +7,22 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Modules\InsideHumidity\**" />
+    <Compile Remove="Modules\InsideTemperature\**" />
+    <Content Remove="Modules\InsideHumidity\**" />
+    <Content Remove="Modules\InsideTemperature\**" />
+    <EmbeddedResource Remove="Modules\InsideHumidity\**" />
+    <EmbeddedResource Remove="Modules\InsideTemperature\**" />
+    <None Remove="Modules\InsideHumidity\**" />
+    <None Remove="Modules\InsideTemperature\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Modules\InsideHumidity\Endpoints\" />
-    <Folder Include="Modules\InsideHumidity\Models\" />
-    <Folder Include="Modules\InsideHumidity\Repositories\" />
-    <Folder Include="Modules\InsideHumidity\Services\" />
-    <Folder Include="Modules\InsideTemperature\Models\" />
-    <Folder Include="Modules\InsideTemperature\Endpoints\" />
-    <Folder Include="Modules\InsideTemperature\Repositories\" />
-    <Folder Include="Modules\InsideTemperature\Services\" />
     <Folder Include="Modules\OutsideTemperature\Endpoints\" />
-    <Folder Include="Modules\OutsideTemperature\Models\" />
     <Folder Include="Modules\OutsideTemperature\Repositories\" />
     <Folder Include="Modules\OutsideTemperature\Services\" />
     <Folder Include="wwwroot\" />
