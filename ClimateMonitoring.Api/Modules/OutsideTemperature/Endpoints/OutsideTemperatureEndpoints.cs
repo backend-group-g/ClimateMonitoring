@@ -12,8 +12,9 @@ public static class OutsideTemperatureEndpoints
 
         group.MapPost("", (OutsideTemperatureRequest request, IOutsideTemperatureService service) =>
         {
-            var result = service.AddOutsideTemperature(request);
-            return Results.Created("/api/temperature/outside/latest",result);
+            service.AddOutsideTemperature(request);
+           
+            return Results.Created("/api/temperature/outside/latest", request);
         });
 
         group.MapGet("latest", (IOutsideTemperatureService service) =>
