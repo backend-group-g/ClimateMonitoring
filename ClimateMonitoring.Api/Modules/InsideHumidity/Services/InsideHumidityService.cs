@@ -1,6 +1,8 @@
 ﻿
 using ClimateMonitoring.Api.Modules.InsideHumidity.Models;
 using ClimateMonitoring.Api.Modules.InsideHumidity.Repositories;
+using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace ClimateMonitoring.Api.Modules.InsideHumidity.Services;
 
@@ -24,8 +26,11 @@ public class InsideHumidityService : IInsideHumidityService
         if (request.Type != "humidity" || request.Location != "inside" || request.Unit != "%")
             return new[] { "Invalid humidity measurement information." };
 
-        if (!DateTimeOffset.TryParse(request.Timestamp, out var timestamp))
-            return new[] { "Invalid timestamp." };
+        if (string.IsNullOrWhiteSpace(request.Timestamp) ||
+            !Regex.IsMatch(request.Timestamp, @"(Z|[+-]\d{2}:\d{2})$") ||
+            !DateTimeOffset.TryParse(request.Timestamp, CultureInfo.InvariantCulture,
+                DateTimeStyles.None, out var timestamp))
+            return new[] { "Invalid timestamp. Timezone information is required." };
 
         _repository.Save(new InsideHumidityResponse
         {
@@ -40,4 +45,3 @@ public class InsideHumidityService : IInsideHumidityService
     public InsideHumidityResponse? GetLatestInsideHumidity()
         => _repository.GetLatest();
 }
-

@@ -9,11 +9,11 @@ public class InsideHumidityRequest
     public string? DeviceId { get; set; }
 
     [Required]
-    [RegularExpression("humidity")]
+    [RegularExpression("^humidity$")]
     public string? Type { get; set; }
 
     [Required]
-    [RegularExpression("inside")]
+    [RegularExpression("^inside$")]
     public string? Location { get; set; }
 
     [Required]
@@ -21,7 +21,7 @@ public class InsideHumidityRequest
     public decimal? Value { get; set; }
 
     [Required]
-    [RegularExpression("%")]
+    [RegularExpression("^%$")]
     public string? Unit { get; set; }
 
     [Required]
