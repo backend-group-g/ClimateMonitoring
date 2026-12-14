@@ -13,19 +13,21 @@ public class OutsideTemperatureService : IOutsideTemperatureService
         _repository = repository;
     }
 
-    public IReadOnlyList<string> AddOutsideTemperature(OutsideTemperatureRequest outsideTemperatureRequest)
+    public void AddOutsideTemperature(OutsideTemperatureRequest outsideTemperatureRequest)
     {
-        var measurementOutsideTemperatureDto = new OutsideTemperatureResponseDto(
-            outsideTemperatureRequest.DeviceId!,
-            outsideTemperatureRequest.Type!,
-            outsideTemperatureRequest.Location!,
-            outsideTemperatureRequest.Value!.Value,
-            outsideTemperatureRequest.Unit!,
-            outsideTemperatureRequest.Timestamp!);
+        var validationResults = new List<ValidationResult>();
 
-        _repository.AddOutsideTemperature(measurementOutsideTemperatureDto);
+        var measurementOutsideTemperatureDto =
+            new OutsideTemperatureResponseDto(
+                outsideTemperatureRequest.DeviceId!,
+                outsideTemperatureRequest.Type!,
+                outsideTemperatureRequest.Location!,
+                outsideTemperatureRequest.Value!.Value,
+                outsideTemperatureRequest.Unit!,
+                outsideTemperatureRequest.Timestamp!
+            );
 
-        return Array.Empty<string>();
+        _repository.AddOutsideTemperature(measurementOutsideTemperatureDto); 
     }
 
     public OutsideTemperatureResponseDto? GetLatestOutsideTemperature()

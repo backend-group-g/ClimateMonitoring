@@ -4,6 +4,6 @@ namespace ClimateMonitoring.Api.Modules.OutsideTemperature.Services;
 
 public interface IOutsideTemperatureService
 {
-    IReadOnlyList<string> AddOutsideTemperature(OutsideTemperatureRequest outsideTemperatureRequest);
+    void AddOutsideTemperature(OutsideTemperatureRequest outsideTemperatureRequest);
     OutsideTemperatureResponseDto? GetLatestOutsideTemperature();
 }
