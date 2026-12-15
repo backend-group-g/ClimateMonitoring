@@ -14,14 +14,19 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="Modules\InsideTemperature\Endpoints\InsideTemperatureEndpoint.cs" />
+    <Compile Include="Modules\InsideTemperature\Models\InsideTemperatureMeasurement.cs" />
+    <Compile Include="Modules\InsideTemperature\Models\InsideTemperatureRequest.cs" />
+    <Compile Include="Modules\InsideTemperature\Repositories\IInsideTemeratureRepository.cs" />
+    <Compile Include="Modules\InsideTemperature\Repositories\InsideTemperatureRepository.cs" />
+    <Compile Include="Modules\InsideTemperature\Services\InsideTemperatureService.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Modules\InsideTemperature\Endpoints\" />
-    <Folder Include="Modules\InsideTemperature\Models\" />
-    <Folder Include="Modules\InsideTemperature\Services\" />
-    <Folder Include="Modules\InsideTemperature\Repositories\" />
     <Folder Include="Modules\OutsideTemperature\Endpoints\" />
     <Folder Include="Modules\OutsideTemperature\Models\" />
     <Folder Include="Modules\OutsideTemperature\Repositories\" />
