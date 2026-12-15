@@ -145,11 +145,6 @@ h2 {
     margin-bottom: 18px
 }
 
-#chart {
-    width: 100%;
-    max-height: 300px;
-    display: block
-}
 
 .table-wrap {
     overflow: auto

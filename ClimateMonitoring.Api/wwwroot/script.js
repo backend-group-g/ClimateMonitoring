@@ -1,9 +1,7 @@
-// Set the remaining URLs when your teammates' endpoints are ready.
 const modules = [
-    { name: 'Outside temperature', unit: '°C', symbol: '☁', color: '#7dd3fc', url: '/api/temperature/outside/latest' },
+    { name: 'Outside temperature', unit: '°C', symbol: '☁', color: '#7dd3fc', url: '/api/temperature/outside' },
     { name: 'Inside temperature', unit: '°C', symbol: '⌂', color: '#fbbf24', url: null },
     { name: 'Inside humidity', unit: '%', symbol: '💧', color: '#60a5fa', url: '/api/measurements/inside/humidity' },
-    { name: 'Indoor pressure', unit: 'hPa', symbol: '◎', color: '#c4b5fd', url: null }
 ];
 
 const cards = document.querySelector('#cards');
