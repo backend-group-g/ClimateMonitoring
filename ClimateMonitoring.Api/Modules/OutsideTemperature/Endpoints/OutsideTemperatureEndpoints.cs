@@ -14,10 +14,10 @@ public static class OutsideTemperatureEndpoints
         {
             service.AddOutsideTemperature(request);
            
-            return Results.Created("/api/temperature/outside/latest", request);
+            return Results.Created("/api/temperature/outside", request);
         });
 
-        group.MapGet("latest", (IOutsideTemperatureService service) =>
+        group.MapGet("", (IOutsideTemperatureService service) =>
         {
             var latestTemperature = service.GetLatestOutsideTemperature();
             if (latestTemperature is null)
