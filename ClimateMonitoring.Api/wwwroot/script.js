@@ -1,6 +1,6 @@
 const modules = [
     { name: 'Outside temperature', unit: '°C', symbol: '☁', color: '#7dd3fc', url: '/api/temperature/outside' },
-    { name: 'Inside temperature', unit: '°C', symbol: '⌂', color: '#fbbf24', url: null },
+    { name: 'Inside temperature', unit: '°C', symbol: '⌂', color: '#fbbf24', url: '/api/temperature/inside' },
     { name: 'Inside humidity', unit: '%', symbol: '💧', color: '#60a5fa', url: '/api/measurements/inside/humidity' },
 ];
 
