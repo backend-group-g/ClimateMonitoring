@@ -6,7 +6,7 @@ public record InsideTemperatureMeasurement
 	string DeviceId,
 	string Type,
 	string Location,
-	string Value,
+	decimal Value,
 	string Unit,
-	DateTime Timestamp
+	DateTimeOffset Timestamp
 );

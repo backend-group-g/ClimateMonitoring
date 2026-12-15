@@ -14,14 +14,20 @@ namespace ClimateMonitoring.Api.Modules.InsideTemperature.Services
 
 		public bool SaveMeasurement(InsideTemperatureRequest request)
 		{
+
+			if (request.Timestamp == null)
+			{
+				return false;
+			}
+
 			var measurement = new InsideTemperatureMeasurement(
 				Guid.NewGuid(),
-				request.deviceId,
-				request.type,
-				request.location,
-				request.value,
-				request.unit,
-				request.timestamp
+				request.DeviceId,
+				request.Type,
+				request.Location,
+				request.Value,
+				request.Unit,
+				request.Timestamp.Value
 			);
 			return _repository.Add(measurement);
 		}
