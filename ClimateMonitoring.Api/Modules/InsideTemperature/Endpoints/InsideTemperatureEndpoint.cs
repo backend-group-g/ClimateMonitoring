@@ -19,9 +19,8 @@ namespace ClimateMonitoring.Api.Modules.InsideTemperature.Endpoints
 		private static IResult GetTemperature(
 			InsideTemperatureService service)
 		{
-			return Results.Ok(service.GetAllMeasurements());
+			return Results.Ok(service.GetAllMeasurements().LastOrDefault());
 		}
-
 		private static IResult SaveTemperature(
 			InsideTemperatureRequest request,
 			InsideTemperatureService service)
