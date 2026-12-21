@@ -20,12 +20,17 @@ namespace ClimateMonitoring.Api.Modules.InsideTemperature.Services
 				return false;
 			}
 
+			if (request.Value == null)
+			{
+				return false;
+			}
+
 			var measurement = new InsideTemperatureMeasurement(
 				Guid.NewGuid(),
 				request.DeviceId,
 				request.Type,
 				request.Location,
-				request.Value,
+				request.Value.Value,
 				request.Unit,
 				request.Timestamp.Value
 			);

@@ -14,8 +14,9 @@ public class InsideTemperatureRequest : IValidatableObject
 	[Required(ErrorMessage = "Missing Location")]
 	public string Location { get; set; } = string.Empty;
 
-	[Range(0, 100, ErrorMessage = "Temperature must be between 0 and 100")]
-	public decimal Value { get; set; }
+	[Required(ErrorMessage = "Missing Value")]
+	[Range(typeof(decimal), "0", "100", ErrorMessage = "Temperature must be between 0 and 100")]
+	public decimal? Value { get; set; }
 
 	[Required(ErrorMessage = "Missing Unit")]
 	[RegularExpression(@"^°C$", ErrorMessage = "Unit must be °C")]
