@@ -1,104 +1,247 @@
-# Climate Monitoring System
+# Climate Monitoring API
 
-A modular ASP.NET Core Web API for receiving, validating, storing and displaying climate measurements from sensors.
+A REST API built with ASP.NET Core for receiving,
+storing and retrieving climate measurements from
+sensor devices through ClimateRelay.
 
-## Project Status
+## Group Members and Responsibilities
 
-This project is currently under development. The architecture and conventions below are initial proposals and may change as the team agrees on implementation details.
+| Group member | Responsibility |
+| --- | --- |
+| Elham Mirzavand | Outside Temperature module|
+| Jack Tissmar | Inside Temperature module |
+| Barbara Tünde Bacsárdi | Inside Humidity module |
 
-## System Overview
 
-```text
-Sensors → MQTT Broker → Relay → Web API → Dashboard (via GET requests)
-```
+## Features
 
-The API receives measurements from the Relay, validates incoming data and makes the latest valid measurements available to the dashboard.
+- Outside temperature monitoring.
+- Inside temperature monitoring.
+- Inside humidity monitoring.
+- Request validation using Data Annotations.
+- In-memory measurement storage.
+- Retrieval of the latest measurements.
+- Web dashboard with automatic updates.
+- Manual API testing using Postman.
+
+## Technologies
+
+- .NET 11
+- ASP.NET Core Minimal API
+- C#
+- HTML
+- CSS
+- JavaScript
+- Postman
+- Git and GitHub
 
 ## Architecture
 
-The project follows a Modular Monolith architecture with one ASP.NET Core project and separate folders for each module.
+The project follows a modular architecture where
+each measurement module has its own responsibilities.
 
-```text
-ClimateMonitoring/
-├── ClimateMonitoring.Api/
-│   ├── Modules/
-│   │   ├── OutsideTemperature/
-│   │   ├── InsideTemperature/
-│   │   ├── InsideHumidity/
-│   │   └── InsidePressure/
-│   ├── wwwroot/
-│   ├── Program.cs
-│   └── appsettings.json
-├── docs/                 (planned)
-├── .gitignore
-└── README.md
-```
+Each module consists of:
 
-Each selected module will contain Models, Endpoints, Services and Repositories. The final selection of modules is to be agreed by the team.
+- **Models:** Define request and response data
+  and validation rules.
+- **Endpoints:** Handle HTTP requests and responses.
+- **Services:** Handle business logic.
+- **Repositories:** Handle measurement storage
+  and retrieval.
 
-## Planned API Endpoints
+The project follows the Separation of Concerns (SoC)
+principle to improve maintainability, readability
+and testability.
 
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| POST / GET | `/api/measurements/outside/temperature` | Receive / retrieve outside temperature |
-| POST / GET | `/api/measurements/inside/temperature` | Receive / retrieve inside temperature |
-| POST / GET | `/api/measurements/inside/humidity` | Receive / retrieve inside humidity |
-| POST / GET | `/api/measurements/inside/pressure` | Receive / retrieve inside pressure |
+## System Overview
 
-## Example API Response
+ClimateRelay receives sensor measurements via MQTT and forwards them to the backend using HTTP POST requests. The backend validates and stores the latest measurements in memory. The dashboard retrieves them using HTTP GET requests every 10 seconds.
+The dashboard displays outside temperature, inside temperature and inside humidity.
 
-```json
-{
-  "deviceId": "pressure-inside-01",
-  "type": "pressure",
-  "location": "inside",
-  "value": 1013,
-  "unit": "hPa",
-  "timestamp": "2026-12-04T08:15:00+01:00"
-}
-```
+## Prerequisites
 
-Proposed validation error format (400 Bad Request):
-
-```json
-{
-  "errors": ["DeviceId is required.", "Invalid unit."]
-}
-```
+- .NET 11 SDK is required to build and run the project.
+- Postman for manual API testing.
+- ClimateRelay for receiving live sensor data.
 
 ## Getting Started
 
-Install the .NET SDK matching the project's target framework. From the solution root, run:
+### 1. Restore Dependencies
+
+Run the following command from the solution directory:
 
 ```bash
 dotnet restore
+```
+
+### 2. Build the Project
+
+```bash
+dotnet build
+```
+
+### 3. Run the API
+
+```bash
 dotnet run --project ClimateMonitoring.Api
 ```
 
-Open the URL shown in the terminal. The dashboard will be available at the application root once implemented and configured.
+The application is available at:
 
-## Git and Collaboration
+https://localhost:8000
 
-- Work in separate feature branches, such as `feature/inside-pressure`.
-- Write clear commit messages.
-- Create pull requests and have another team member review them before merging into `main`.
-- Follow the agreed module structure and API conventions.
+
+## API Endpoints
+
+### Outside Temperature
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/temperature/outside` | Submit an outside temperature measurement |
+| GET | `/api/temperature/outside` | Retrieve the latest outside temperature |
+
+### Inside Temperature
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/temperature/inside` | Submit an inside temperature measurement |
+| GET | `/api/temperature/inside` | Retrieve the latest inside temperature |
+
+### Inside Humidity
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/measurements/inside/humidity` | Submit an inside humidity measurement |
+| GET | `/api/measurements/inside/humidity` | Retrieve the latest inside humidity |
+
+## Example Request
+
+### Outside Temperature
+
+```json
+{
+    "deviceId": "outside-temp-ds18b20",
+    "type": "temperature",
+    "location": "outside",
+    "value": -5.5,
+    "unit": "°C",
+    "timestamp": "2026-12-21T10:00:00+01:00"
+}
+```
+
+### Inside Temperature
+
+```json
+{
+    "deviceId": "inside-temp-bmp180",
+    "type": "temperature",
+    "location": "inside",
+    "value": 23.5,
+    "unit": "°C",
+    "timestamp": "2026-12-21T10:00:00+01:00"
+}
+```
+
+### Inside Humidity
+
+```json
+{
+    "deviceId": "inside-humi-dht11",
+    "type": "humidity",
+    "location": "inside",
+    "value": 31.0,
+    "unit": "%",
+    "timestamp": "2026-12-21T10:00:00+01:00"
+}
+```
+
+## HTTP Status Codes
+
+| Status Code | Description |
+|-------------|-------------|
+| 200 OK | Successful request |
+| 201 Created | Measurement successfully stored |
+| 400 Bad Request | Invalid measurement data |
+| 404 Not Found | Requested measurement or resource not available |
+
+## ClimateRelay
+
+ClimateRelay receives sensor measurements through MQTT
+and forwards them to the API using HTTP POST requests.
+
+Start the API before running ClimateRelay.
+
+Open a separate PowerShell terminal for each measurement
+type in the directory containing ClimateRelay.exe.
+
+### Outside Temperature
+
+```powershell
+.\ClimateRelay.exe -type outside-temp -url "https://localhost:8000/api/temperature/outside"
+```
+
+### Inside Temperature
+
+```powershell
+.\ClimateRelay.exe -type inside-temp -url "https://localhost:8000/api/temperature/inside"
+```
+
+### Inside Humidity
+
+```powershell
+.\ClimateRelay.exe -type inside-humidity -url "https://localhost:8000/api/measurements/inside/humidity"
+```
+
+ClimateRelay is only required for receiving live sensor
+measurements. Measurements can also be submitted
+manually using Postman.
+
+## Dashboard
+
+The web dashboard is implemented using HTML, CSS
+and JavaScript and is served from the `wwwroot`
+directory.
+
+To access the dashboard, start the API and open:
+
+https://localhost:8000
+
+### Dashboard Features
+
+- Displays outside temperature, inside temperature
+  and inside humidity.
+- Displays measurement values and units.
+- Displays the timestamp of the received measurement.
+- Automatically retrieves measurements every 10 seconds.
+- Handles empty API responses.
+- Displays "--" and "Not connected" when no
+  measurement is available.
 
 ## Testing
 
-Each team member will document and execute valid and invalid measurement test cases for their module. Invalid measurements must not replace the latest valid measurement. The team will also test the integrated dashboard, including missing measurements and error handling.
+Manual API test cases are documented in the `tests` folder.
 
-Test cases and results will be documented in `docs/`.
+## Limitations
 
-## Team and Responsibilities
+- Measurements are stored in memory.
+- Stored measurements are lost when the API restarts.
+- Live measurements depend on ClimateRelay.
+- Only the latest available measurements are displayed.
+- Historical measurement data is not stored.
+- The "Not connected" status indicates that no
+  measurement is available, rather than directly
+  detecting the ClimateRelay connection status.
 
-To be completed once module ownership is agreed.
+  ## Use of AI
 
-## Technical Decisions
+AI tools, including ChatGPT, were used as supporting
+tools during the development process for:
 
-- Architecture: Modular Monolith.
-- Storage and validation implementation: to be agreed.
+- Architecture and design discussions.
+- Code suggestions and implementation guidance.
+- Debugging and troubleshooting.
+- Test case design.
+- Dashboard development.
+- Technical documentation.
 
-## AI Usage and Limitations
 
-ChatGPT was used to help draft this initial README and discuss architecture and API conventions. The team will review these suggestions and document further AI usage and known limitations during development.
