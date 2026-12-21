@@ -4,6 +4,15 @@ A REST API built with ASP.NET Core for receiving,
 storing and retrieving climate measurements from
 sensor devices through ClimateRelay.
 
+## Group Members and Responsibilities
+
+| Group member | Responsibility |
+| --- | --- |
+| Elham Mirzavand | Outside Temperature module|
+| Jack Tissmar | Inside Temperature module |
+| Barbara Tünde Bacsárdi | Inside Humidity module |
+
+
 ## Features
 
 - Outside temperature monitoring.
@@ -43,6 +52,11 @@ Each module consists of:
 The project follows the Separation of Concerns (SoC)
 principle to improve maintainability, readability
 and testability.
+
+## System Overview
+
+ClimateRelay receives sensor measurements via MQTT and forwards them to the backend using HTTP POST requests. The backend validates and stores the latest measurements in memory. The dashboard retrieves them using HTTP GET requests every 10 seconds.
+The dashboard displays outside temperature, inside temperature and inside humidity.
 
 ## Prerequisites
 
